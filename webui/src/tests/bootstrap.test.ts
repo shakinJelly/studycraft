@@ -1,0 +1,72 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import {
+  clearDeviceToken,
+  deriveWsUrl,
+  fetchBootstrap,
+  loadDeviceToken,
+} from "@/lib/bootstrap";
+
+describe("bootstrap helpers", () => {
+  afterEach(() => {
+    clearDeviceToken();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("authenticates with and rotates the persistent browser device token", async () => {
+    window.localStorage.setItem("nanobot-webui.device-token.v1", "nbdv_old");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        token: "short-lived",
+        ws_path: "/ws",
+        expires_in: 300,
+        device_token: "nbdv_new",
+      }),
+    }));
+
+    await fetchBootstrap("", "enrolment-code");
+
+    expect(fetch).toHaveBeenCalledWith(
+      "/webui/bootstrap",
+      expect.objectContaining({
+        headers: {
+          "X-Nanobot-Auth": "enrolment-code",
+          "X-Nanobot-Device-Token": "nbdv_old",
+        },
+      }),
+    );
+    expect(loadDeviceToken()).toBe("nbdv_new");
+  });
+
+  it("prefers the server-provided websocket URL over the current dev host", () => {
+    expect(deriveWsUrl("/", "tok en", "ws://127.0.0.1:8765/")).toBe(
+      "ws://127.0.0.1:8765/?token=tok%20en",
+    );
+  });
+
+  it("preserves the host socket bridge URL", () => {
+    expect(deriveWsUrl("/", "tok en", "nanobot-host://engine/")).toBe(
+      "nanobot-host://engine/?token=tok%20en",
+    );
+  });
+
+  it("falls back to the current window host for legacy bootstrap payloads", () => {
+    expect(deriveWsUrl("/", "tok")).toBe(
+      "ws://localhost:3000/?token=tok",
+    );
+  });
+
+  it("times out when the bootstrap endpoint never responds", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(() => {})));
+
+    const pending = expect(fetchBootstrap("", "", 25)).rejects.toThrow(
+      "Request timed out after 25ms",
+    );
+    await vi.advanceTimersByTimeAsync(25);
+
+    await pending;
+  });
+});

@@ -1,0 +1,114 @@
+# Project-specific
+.studycraft/
+*.sqlite3*
+artifacts/
+.worktrees/
+.worktree/
+.assets
+.docs
+.env
+.web
+.orion
+
+# Claude / AI assistant artifacts
+docs/superpowers/
+docs/plans/
+
+# webui (monorepo frontend)
+webui/node_modules/
+webui/dist/
+webui/coverage/
+webui/.vite/
+*.tsbuildinfo
+
+# Python bytecode & caches
+*.pyc
+*.pyo
+*.pyd
+*.pyw
+*.pyz
+__pycache__/
+*.egg-info/
+*.egg
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.dmypy.json
+dmypy.json
+.tox/
+.nox/
+.hypothesis/
+
+# Build & packaging
+dist/
+build/
+*.manifest
+*.spec
+pip-wheel-metadata/
+share/python-wheels/
+
+# Test & coverage
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+benchmark-results/
+
+# Lock files from unsupported package managers
+poetry.lock
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+.directory
+
+# Editors & IDEs (local workspace / user settings)
+.vscode/
+.cursor/
+.idea/
+.fleet/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+nano.*.save
+
+# Environment & secrets (keep examples tracked if needed)
+.env.*
+!.env.example
+!.env.*.example
+nanobot-config-backup.json
+*.pre-webui-feishu-v1.bak
+.lark-home/
+
+# Local deployment runtime state and secrets
+local/
+deploy/lark/config.json
+deploy/lark/cli-apps/
+deploy/lark/nanobot_lark_integration_notes.md
+deploy/lark/workspace/*
+!deploy/lark/workspace/skills/
+deploy/lark/workspace/skills/*
+!deploy/lark/workspace/skills/canvas/
+!deploy/lark/workspace/skills/canvas/SKILL.md
+
+# Logs & temp
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+exp/
+.playwright-mcp/

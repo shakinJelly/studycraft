@@ -1,0 +1,29 @@
+{
+  "name": "@nanobot/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Capacitor wrapper that packages the nanobot WebUI as native iOS/Android apps.",
+  "scripts": {
+    "build:webui": "cd ../webui && bun run build",
+    "sync": "cap sync",
+    "build": "npm run build:webui && cap sync",
+    "add:ios": "cap add ios",
+    "add:android": "cap add android",
+    "open:ios": "cap open ios",
+    "open:android": "cap open android",
+    "run:ios": "cap run ios",
+    "run:android": "cap run android"
+  },
+  "dependencies": {
+    "@capacitor-mlkit/barcode-scanning": "^8.1.0",
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/core": "^8.4.1",
+    "@capacitor/ios": "^8.4.1",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/status-bar": "^8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.4.1",
+    "typescript": "^5.9.3"
+  }
+}

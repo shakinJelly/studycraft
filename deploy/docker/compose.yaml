@@ -1,0 +1,45 @@
+services:
+  gateway:
+    container_name: nanobot-gateway
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    restart: unless-stopped
+    environment:
+      NANOBOT_GATEWAY__HOST: 0.0.0.0
+      NANOBOT_CHANNELS__WEBSOCKET__ENABLED: "true"
+      NANOBOT_CHANNELS__WEBSOCKET__HOST: 0.0.0.0
+      NANOBOT_CHANNELS__WEBSOCKET__PORT: "8765"
+      NANOBOT_CHANNELS__WEBSOCKET__TOKEN_ISSUE_SECRET: ${NANOBOT_TOKEN_ISSUE_SECRET:?set NANOBOT_TOKEN_ISSUE_SECRET}
+      NANOBOT_CHANNELS__WEBSOCKET__DEVICE_ISOLATION: "${NANOBOT_DEVICE_ISOLATION:-false}"
+      NANOBOT_CHANNELS__WEBSOCKET__DEVICE_ENROLLMENT_SECRET: "${NANOBOT_DEVICE_ENROLLMENT_SECRET:-}"
+      NANOBOT_CHANNELS__WEBSOCKET__MAX_ACTIVE_DEVICE_RUNTIMES: "${NANOBOT_MAX_ACTIVE_DEVICE_RUNTIMES:-8}"
+      NANOBOT_CHANNELS__WEBSOCKET__DEVICE_RUNTIME_IDLE_MINUTES: "${NANOBOT_DEVICE_RUNTIME_IDLE_MINUTES:-30}"
+      NANOBOT_MAX_CONCURRENT_REQUESTS: "${NANOBOT_MAX_CONCURRENT_REQUESTS:-3}"
+    volumes:
+      - ${HOME}/.nanobot:/home/nanobot/.nanobot
+    ports:
+      - "18790:18790"
+      - "8765:8765"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18790/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    cap_drop:
+      - ALL
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - apparmor=unconfined
+      - seccomp=unconfined
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1G

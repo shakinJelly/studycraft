@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ -n "${NANOBOT_LARK_PROFILE:-}" ]; then
+  if [ -n "${NANOBOT_LARK_HOME:-}" ]; then
+    export HOME="${NANOBOT_LARK_HOME}"
+  fi
+  exec lark-cli --profile "${NANOBOT_LARK_PROFILE}" "$@"
+fi
+
+exec lark-cli "$@"

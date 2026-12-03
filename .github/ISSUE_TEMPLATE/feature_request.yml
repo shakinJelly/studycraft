@@ -1,0 +1,40 @@
+name: Feature Request
+description: Suggest an improvement within the current product boundary
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user problem should this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed behavior
+      description: Describe the expected user-visible result.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - WebUI / PWA
+        - Feishu / Lark
+        - Mobile / Capacitor
+        - DeepSeek
+        - Agent / tools / memory
+        - Canvas / GitHub / sites / forums
+        - Deployment / operations
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives and tradeoffs

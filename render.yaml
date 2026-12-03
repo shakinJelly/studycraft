@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: studycraft-zhicong-hong
+    runtime: docker
+    plan: 0.5c-512mb
+    region: singapore
+    dockerfilePath: ./deploy/studycraft/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    numInstances: 1
+    disk:
+      name: studycraft-data
+      mountPath: /var/data/studycraft
+      sizeGB: 1
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: STUDYCRAFT_PUBLIC_ORIGIN
+        sync: false
+      - key: STUDYCRAFT_HOST
+        value: 0.0.0.0
+      - key: STUDYCRAFT_DATA_DIR
+        value: /var/data/studycraft
+      - key: STUDYCRAFT_MODEL
+        value: deepseek-flash
+      - key: STUDYCRAFT_MONTHLY_MODEL_BUDGET_USD
+        value: "5"
+      - key: STUDYCRAFT_GLOBAL_DAILY_LIMIT
+        value: "100"
+      - key: STUDYCRAFT_PER_OWNER_DAILY_LIMIT
+        value: "20"

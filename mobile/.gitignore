@@ -1,0 +1,5 @@
+# Capacitor tooling + generated native projects (run `cap add ios/android`)
+node_modules/
+ios/
+android/
+.DS_Store
