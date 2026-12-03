@@ -1,13 +1,15 @@
 // No allow-same-origin: generated code cannot read host cookies, DOM or credentials.
 // allow-forms permits local submit handlers; CSP form-action 'none' still forbids navigation/submission.
-export const PREVIEW_SANDBOX = 'allow-scripts allow-forms';
-export const PREVIEW_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
+export const PREVIEW_SANDBOX = "allow-scripts allow-forms";
+export const PREVIEW_CSP =
+  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 
 export function makePreview(html: string, channel: string): string {
-  const document = new DOMParser().parseFromString(html, 'text/html');
-  const policy = document.createElement('meta');
-  policy.httpEquiv = 'Content-Security-Policy'; policy.content = PREVIEW_CSP;
-  const script = document.createElement('script');
+  const document = new DOMParser().parseFromString(html, "text/html");
+  const policy = document.createElement("meta");
+  policy.httpEquiv = "Content-Security-Policy";
+  policy.content = PREVIEW_CSP;
+  const script = document.createElement("script");
   script.textContent = `(() => {
     const channel = ${JSON.stringify(channel)};
     const pending = new Map(); let counter = 0; let version = 0;
@@ -43,5 +45,5 @@ export function makePreview(html: string, channel: string): string {
   })();`;
   document.head.prepend(script);
   document.head.prepend(policy);
-  return '<!doctype html>\n' + document.documentElement.outerHTML;
+  return "<!doctype html>\n" + document.documentElement.outerHTML;
 }

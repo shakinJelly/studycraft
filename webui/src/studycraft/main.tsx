@@ -1,7 +1,7 @@
-import ReactDOM from 'react-dom/client';
-import StudyCraftApp from './App';
-import './studycraft.css';
+import ReactDOM from "react-dom/client";
+import StudyCraftApp from "./App";
+import "./studycraft.css";
 
-const root = document.getElementById('root');
-if (!root) throw new Error('Missing application root');
-ReactDOM.createRoot(root).render(<StudyCraftApp/>);
+const root = document.getElementById("root");
+if (!root) throw new Error("Missing application root");
+ReactDOM.createRoot(root).render(<StudyCraftApp />);
