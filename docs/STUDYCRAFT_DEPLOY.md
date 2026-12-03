@@ -5,7 +5,7 @@
 仓库根目录的 `render.yaml` 声明一个 Docker Web Service，使用新入口 `deploy/studycraft/Dockerfile`。单实例部署，1 GB 持久化磁盘挂载 `/var/data/studycraft`；前端、HTTP 和 WebSocket 共用 HTTPS 域名。不能部署为没有持久化磁盘的免费服务，否则重启或发布后数据会丢失。
 
 1. 将本仓库连接至 Render，按 Blueprint 创建服务。
-2. 选择 Singapore，`0.5c-512mb` 套餐，1 GB 磁盘。核对服务与磁盘合计不超过每月 15 美元；如报价变化，先降低范围或停止创建。
+2. 选择 Singapore，`0.5c-512mb` 套餐，1 GB 磁盘。本次配置页面显示服务 $7/月 + 磁盘 $0.25/月，合计 $7.25/月。后续部署仍需核对不超过每月 15 美元；如报价变化，先降低范围或停止创建。
 3. 将 `DEEPSEEK_API_KEY` 配置为服务端 secret。
 4. 将 `STUDYCRAFT_PUBLIC_ORIGIN` 设为服务的完整 HTTPS Origin，例如 `https://studycraft-zhicong-hong.onrender.com`，不要附加路径。
 5. 部署后访问 `/health`，再执行 [验收清单](VERIFICATION.md)。Render 提供 `PORT`，程序自动读取。

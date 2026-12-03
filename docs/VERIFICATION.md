@@ -7,7 +7,7 @@
 - 后端：SQLite 恢复与数据保留、身份隔离、重复请求、并发与额度、失败不覆盖、服务启动中断恢复、保存冲突、HTML 校验、真实 AgentRunner 的工具限制、HTTP/WebSocket 交互。
 - 前端：生成文档 CSP 与 SDK 注入、消息桥对来源/通道/项目的约束。
 - 工程：Python lint、TypeScript/ESLint、生产前端构建。
-- CI：额外构建 Linux Docker 镜像与启动健康检查；[首次 CI](https://github.com/shakinJelly/studycraft/actions/runs/47149834175) 的 validate 与 docker 均通过。
+- CI：额外构建 Linux Docker 镜像与启动健康检查；[最新 CI](https://github.com/shakinJelly/studycraft/actions/runs/47150546889) 的 validate 与 docker 均通过。
 
 ## 真实模型与浏览器实测
 
@@ -20,7 +20,7 @@
 | v1 / v2 双向恢复 | 本地通过 | 恢复 v1 后再次选择 v2，数据与后续版本均保留 |
 | 第二种应用：复习卡片 | 本地通过 | 真实生成后添加问答、翻面、标记掌握；重启后保留 |
 | 390×844 手机布局 | 本地通过 | 项目菜单、对话与预览标签可用，无横向溢出 |
-| 浏览器身份隔离 | 自动集成测试通过 | 两个独立 cookie session，无越权读取 |
+| 浏览器身份隔离 | 浏览器与集成测试通过 | 独立浏览器 context 的项目列表为空；读取另一身份项目返回 not_found |
 | 服务重启后数据保留 | 本地通过 | 终止并重启 Python 服务，自动重连；整页刷新后卡片与掌握状态保留 |
 | 预览不能读平台凭据 | 浏览器与测试通过 | 子页面读取父 DOM、Cookie、localStorage 及网络请求均被阻止 |
 | Render 线上完整流程 | 待部署 | 不以本地通过代替线上验收 |

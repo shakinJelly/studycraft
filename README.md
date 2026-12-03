@@ -4,7 +4,7 @@
 
 基于 [gcbot](https://github.com/shakinJelly/gcbot) 的独立源码副本，复用 Python AgentRunner 和 DeepSeek Provider，新增隔离的应用生成模式与 React 工作台。示例按钮只填写需求，应用代码由 DeepSeek 实际生成。
 
-![StudyCraft 工作台](docs/images/home.png)
+![StudyCraft 工作台](docs/images/task-workspace.png)
 
 ## 体验
 
