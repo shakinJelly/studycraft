@@ -11,6 +11,8 @@
 5. Generate Domain，端口 8765；将 `STUDYCRAFT_PUBLIC_ORIGIN` 设置为这个完整 HTTPS 地址（不含结尾斜杠和路径）。
 6. Healthcheck Path 设置 `/health`，单副本。部署后执行 [验收清单](VERIFICATION.md)，包括重启后的数据保存和第二浏览器身份隔离。
 
+后续更新：先推送 GitHub，再在 Railway 控制台重新部署，或在已关联项目的目录运行 `railway redeploy --from-source --yes`。本次通过官方 CLI 从公开仓库拉取部署；未额外安装 GitHub 仓库自动部署权限。
+
 只使用 Trial / Free，不开通 Hobby 或自动充值。免费服务休眠后的首次访问可能稍慢。评估期间保留服务和磁盘，定期查看剩余额度；试用期结束前检查计划状态并备份。
 
 配置采用服务变量与控制台设置：Railway 已废弃新服务使用 `railway.json` / `railway.toml` 的旧流程，因此本项目不新增这些文件。参考 [Dockerfile](https://docs.railway.com/builds/dockerfiles)、[Volume](https://docs.railway.com/volumes)、[配置迁移说明](https://docs.railway.com/config-as-code)。

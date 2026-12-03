@@ -7,7 +7,7 @@
 - 后端：SQLite 恢复与数据保留、身份隔离、重复请求、并发与额度、失败不覆盖、服务启动中断恢复、保存冲突、HTML 校验、真实 AgentRunner 的工具限制、HTTP/WebSocket 交互。
 - 前端：生成文档 CSP 与 SDK 注入、消息桥对来源/通道/项目的约束。
 - 工程：Python lint、TypeScript/ESLint、生产前端构建。
-- CI：额外构建 Linux Docker 镜像、启动健康检查，并模拟 Railway 磁盘验证 uid 1000 运行及重启成功；[最新 CI](https://github.com/shakinJelly/studycraft/actions/runs/47156880281) 的 validate 与 docker 均通过。
+- CI：额外构建 Linux Docker 镜像、启动健康检查，并模拟 Railway 磁盘验证 uid 1000 运行及重启成功；[最新 CI](https://github.com/shakinJelly/studycraft/actions/runs/47158872835) 的 validate 与 docker 均通过。
 
 ## 真实模型与浏览器实测
 
