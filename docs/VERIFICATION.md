@@ -7,7 +7,7 @@
 - 后端：SQLite 恢复与数据保留、身份隔离、重复请求、并发与额度、失败不覆盖、服务启动中断恢复、保存冲突、HTML 校验、真实 AgentRunner 的工具限制、HTTP/WebSocket 交互。
 - 前端：生成文档 CSP 与 SDK 注入、消息桥对来源/通道/项目的约束。
 - 工程：Python lint、TypeScript/ESLint、生产前端构建。
-- CI：额外构建 Linux Docker 镜像与启动健康检查；[最新 CI](https://github.com/shakinJelly/studycraft/actions/runs/47150546889) 的 validate 与 docker 均通过。
+- CI：额外构建 Linux Docker 镜像、启动健康检查，并模拟 Railway 磁盘验证 uid 1000 运行及重启成功；[最新 CI](https://github.com/shakinJelly/studycraft/actions/runs/47156880281) 的 validate 与 docker 均通过。
 
 ## 真实模型与浏览器实测
 
@@ -24,7 +24,20 @@
 | 服务重启后数据保留 | 本地通过 | 终止并重启 Python 服务，自动重连；整页刷新后卡片与掌握状态保留 |
 | 本地启动入口 | 本地通过 | StudyCraft.command 构建并启动；重复执行复用现有服务；重启后两条任务、一条完成状态及两个版本均保留 |
 | 预览不能读平台凭据 | 浏览器与测试通过 | 子页面读取父 DOM、Cookie、localStorage 及网络请求均被阻止 |
-| Railway 线上完整流程 | 待验收 | 部署准备中，不以本地通过代替线上验收 |
+| Railway 线上完整流程 | 通过 | 真实生成学习清单及闪卡、刷新保存、v1/v2 恢复、第二浏览器身份隔离、手机布局、云端重启后的数据保留 |
+
+## Railway 线上验收（2026-12-04，香港时间）
+
+地址：<https://studycraft-production.up.railway.app>。Railway Free，单实例，500 MB Volume 挂载 `/var/data/studycraft`；HTTPS 与 WebSocket 同域，健康检查 `/health` 返回正常。
+
+- 点击示例后真实调用 DeepSeek，生成学习清单 v1；添加两条任务，完成一条，筛选只显示另一条，刷新仍保留。
+- 对话改为蓝色主题并突出剩余任务数，实际生成 v2，显示剩余 1 / 已完成 1 / 共 2；恢复 v1 再选 v2，两条任务均保留。
+- 真实生成复习卡片，添加「二分查找的时间复杂度？」与答案「O(log n)」，翻面并标记掌握，刷新后保留。
+- 执行 Railway restart，重新访问后两个项目、学习清单的两个版本、两条任务及卡片掌握状态均保留。
+- 独立浏览器 context 没有原项目，读取原项目返回 `not_found`。预览读取父页面、Cookie、localStorage 和外网均失败；平台身份 Cookie 为 HttpOnly / Secure / SameSite=Strict。
+- 390×844 手机尺寸可切换需求对话、预览和版本恢复，无横向溢出；1440×960 桌面布局正常。
+
+免费计划不等于永远在线：空闲后休眠，额度用尽后暂停；本次没有绑定银行卡或升级付费计划。模型失败、超时、重复提交等边界主要由自动测试覆盖，不声称线上逐一触发所有故障。
 
 ## gcbot 风格界面调整
 

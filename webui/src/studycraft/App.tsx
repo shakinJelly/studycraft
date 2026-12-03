@@ -366,7 +366,7 @@ export default function StudyCraftApp() {
           <div className="profile">
             <div className="avatar">ZH</div>
             <div>
-              Zhicong Hong<small>本地工作区</small>
+              Zhicong Hong<small>当前浏览器工作区</small>
             </div>
           </div>
         </div>

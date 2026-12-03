@@ -8,13 +8,15 @@
 
 ## 体验
 
-当前优先本地体验：<http://127.0.0.1:8765>。Railway 部署准备中。源码：[shakinJelly/studycraft](https://github.com/shakinJelly/studycraft)。
+在线体验：[StudyCraft](https://studycraft-production.up.railway.app)。本地体验：<http://127.0.0.1:8765>。源码：[shakinJelly/studycraft](https://github.com/shakinJelly/studycraft)。
 
 1. 点击「学习任务清单」，再点击「开始创造」。
 2. 在右侧添加两项任务，完成其中一项，并切换筛选。
 3. 输入「改成蓝色主题，加上剩余任务数」。新版本保留已有任务。
 4. 打开「版本」，恢复第一版。界面回退，学习数据保留，第二版仍可再选。
 5. 新建项目，选择「复习闪卡」，验证另一个真实生成的应用。
+
+线上运行在 Railway Free，空闲后会休眠，首次访问可能稍慢；免费额度耗尽时服务会暂停。
 
 无需注册。项目属于当前浏览器的匿名身份，刷新页面和服务重启后仍可继续。清除 Cookie、关闭无痕窗口、换浏览器或超过 30 天未访问，会失去原身份的访问凭据；当前没有账号找回功能。
 
