@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   BookOpen,
   Check,
-  CheckCheck,
   CheckSquare2,
   ChevronRight,
   CircleHelp,
@@ -13,11 +12,13 @@ import {
   LoaderCircle,
   Menu,
   Monitor,
-  Plus,
   RefreshCw,
   Smartphone,
-  Sparkles,
   Timer,
+  ArrowUp,
+  SquarePen,
+  PanelLeft,
+  Search,
   X,
 } from "lucide-react";
 import { BuilderClient } from "./client";
@@ -27,7 +28,7 @@ import type { ConnectionStatus, Project, ProjectSnapshot } from "./types";
 const examples = [
   {
     title: "学习任务清单",
-    detail: "让每一项作业，都有条不紊",
+    detail: "安排作业与截止日期",
     icon: CheckSquare2,
     color: "blue",
     prompt:
@@ -35,7 +36,7 @@ const examples = [
   },
   {
     title: "复习闪卡",
-    detail: "翻一张卡片，多记住一点",
+    detail: "创建卡片，翻面自测",
     icon: Layers3,
     color: "purple",
     prompt:
@@ -43,7 +44,7 @@ const examples = [
   },
   {
     title: "专注番茄钟",
-    detail: "给专心学习，留一小段时间",
+    detail: "专注计时与学习记录",
     icon: Timer,
     color: "orange",
     prompt:
@@ -80,6 +81,8 @@ export default function StudyCraftApp() {
   const [sidebar, setSidebar] = useState(false);
   const [mobilePane, setMobilePane] = useState<"chat" | "output">("chat");
   const [help, setHelp] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [search, setSearch] = useState("");
   const [saved, setSaved] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -281,13 +284,19 @@ export default function StudyCraftApp() {
   }
 
   const active = snapshot?.active;
+  const isHome = !selected && !loading;
+  const visibleProjects = projects.filter((project) =>
+    project.title.toLowerCase().includes(search.toLowerCase()),
+  );
   const failure =
     snapshot?.run && ["failed", "interrupted"].includes(snapshot.run.status)
       ? snapshot.run
       : null;
 
   return (
-    <div className="studycraft">
+    <div
+      className={`studycraft global-college-shell ${isHome ? "is-home" : "is-project"} ${collapsed ? "sidebar-collapsed" : ""}`}
+    >
       {sidebar && (
         <button
           className="sidebar-scrim"
@@ -295,7 +304,9 @@ export default function StudyCraftApp() {
           onClick={() => setSidebar(false)}
         />
       )}
-      <aside className={`sidebar ${sidebar ? "open" : ""}`}>
+      <aside
+        className={`sidebar global-college-sidebar ${sidebar ? "open" : ""}`}
+      >
         <a
           className="brand"
           href="#"
@@ -305,19 +316,26 @@ export default function StudyCraftApp() {
           }}
         >
           <img src="/studycraft.svg" alt="" />
-          <span>
-            StudyCraft<span className="brand-dot">.</span>
-          </span>
+          <span>StudyCraft</span>
         </a>
-        <div className="sidebar-tagline">你的学习工具工坊</div>
+        <div className="sidebar-tagline">学习工作台</div>
         <button className="new-project" onClick={newProject}>
-          <Plus size={18} /> 创建学习工具
+          <SquarePen size={17} /> <span>创建学习工具</span>
         </button>
+        <label className="project-search">
+          <Search size={15} />
+          <input
+            aria-label="搜索学习工具"
+            placeholder="搜索工具"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        </label>
         <div className="sidebar-label">
-          我的工具 <span>{projects.length.toString().padStart(2, "0")}</span>
+          最近的项目 <span>{projects.length}</span>
         </div>
         <nav className="project-list" aria-label="我的学习工具">
-          {projects.map((project) => (
+          {visibleProjects.map((project) => (
             <button
               key={project.id}
               className={`project-item ${selected === project.id ? "selected" : ""}`}
@@ -330,6 +348,9 @@ export default function StudyCraftApp() {
               {selected === project.id && <ChevronRight size={14} />}
             </button>
           ))}
+          {!!projects.length && !visibleProjects.length && (
+            <p className="empty-search">没有找到这个工具</p>
+          )}
           {!projects.length && (
             <div className="empty-projects">
               <FolderOpen size={23} />
@@ -339,29 +360,27 @@ export default function StudyCraftApp() {
           )}
         </nav>
         <div className="sidebar-bottom">
-          <div className="save-note">
-            <span className="save-icon">
-              <CheckCheck size={17} />
-            </span>
-            <div>
-              灵感和进度，都在这里<small>在同一浏览器中随时继续</small>
-            </div>
-          </div>
           <button className="help-button" onClick={() => setHelp(true)}>
             <CircleHelp size={17} /> 使用指南 <span>?</span>
           </button>
           <div className="profile">
             <div className="avatar">ZH</div>
             <div>
-              Zhicong Hong<small>Atoms Demo · 基于 gcbot</small>
+              Zhicong Hong<small>本地工作区</small>
             </div>
-            <span className="beta-badge">BETA</span>
           </div>
         </div>
       </aside>
 
-      <main className="main-workspace">
+      <main className="main-workspace global-college-tech-main">
         <header className="topbar">
+          <button
+            className="icon-button desktop-menu"
+            aria-label={collapsed ? "展开侧栏" : "收起侧栏"}
+            onClick={() => setCollapsed((value) => !value)}
+          >
+            <PanelLeft size={18} />
+          </button>
           <button
             className="icon-button mobile-menu"
             aria-label="打开项目列表"
@@ -370,7 +389,7 @@ export default function StudyCraftApp() {
             <Menu size={20} />
           </button>
           <div className="breadcrumb">
-            <span>学习工作台</span>
+            <span>StudyCraft</span>
             <ChevronRight size={14} />
             <strong>
               {snapshot?.project.title || (loading ? "正在打开…" : "新建工具")}
@@ -399,7 +418,7 @@ export default function StudyCraftApp() {
             应用与版本{active && <span />}
           </button>
         </div>
-        <div className="workspace-columns">
+        <div className="workspace-columns global-college-thread-shell">
           <section
             className={`chat-panel ${mobilePane === "chat" ? "mobile-active" : ""}`}
             aria-label="需求对话"
@@ -408,44 +427,12 @@ export default function StudyCraftApp() {
               {!snapshot?.messages.length && !loading ? (
                 <div className="welcome">
                   <div className="eyebrow">
-                    <Sparkles size={14} /> 为你的学习方式而造
+                    <BookOpen size={15} /> STUDYCRAFT
                   </div>
-                  <h1>
-                    学习里的小麻烦，
-                    <br />
-                    变成<span>你的工具。</span>
-                  </h1>
+                  <h1>今天，想做点什么？</h1>
                   <p className="welcome-description">
-                    说说你需要什么。一起把想法变成
-                    <br className="desktop-break" />
-                    可以使用、不断完善的小应用。
+                    把学习中的一个小需求，变成自己的应用。
                   </p>
-                  <div className="suggestion-label">
-                    从一个灵感开始 <span>或写下你自己的想法</span>
-                  </div>
-                  <div className="suggestions">
-                    {examples.map((example) => (
-                      <button
-                        key={example.title}
-                        onClick={() => {
-                          setPrompt(example.prompt);
-                          textarea.current?.focus();
-                        }}
-                      >
-                        <span className={`example-icon ${example.color}`}>
-                          <example.icon size={21} />
-                        </span>
-                        <span>
-                          <strong>{example.title}</strong>
-                          <small>{example.detail}</small>
-                        </span>
-                        <Plus size={16} className="suggestion-plus" />
-                      </button>
-                    ))}
-                  </div>
-                  <div className="welcome-footnote">
-                    <span /> 不用写代码，也能做出适合自己的工具
-                  </div>
                 </div>
               ) : loading ? (
                 <div className="loading-state">
@@ -455,8 +442,8 @@ export default function StudyCraftApp() {
               ) : (
                 <div className="messages">
                   <div className="chat-start">
-                    <Sparkles size={16} />
-                    <span>从想法到应用，我们一起完成</span>
+                    <span>项目对话</span>
+                    <span>自动保存</span>
                   </div>
                   {snapshot?.messages.map((message) =>
                     message.role === "system" ? (
@@ -476,9 +463,7 @@ export default function StudyCraftApp() {
                             <img src="/studycraft.svg" alt="" />
                           )}
                           <strong>
-                            {message.role === "user"
-                              ? "你的想法"
-                              : "StudyCraft"}
+                            {message.role === "user" ? "你" : "StudyCraft"}
                           </strong>
                           <time>
                             {new Date(message.created_at).toLocaleTimeString(
@@ -542,7 +527,7 @@ export default function StudyCraftApp() {
                 </div>
               )}
               <form
-                className="composer"
+                className="composer thread-composer-blend-frame"
                 onSubmit={(event) => {
                   event.preventDefault();
                   void generate();
@@ -554,7 +539,7 @@ export default function StudyCraftApp() {
                   placeholder={
                     active
                       ? "继续完善：换个颜色、添加功能，或告诉我哪里需要修改…"
-                      : "我想做一个……\n描述你需要的学习工具"
+                      : "描述你想创建的学习工具…"
                   }
                   value={prompt}
                   maxLength={6000}
@@ -572,7 +557,7 @@ export default function StudyCraftApp() {
                 />
                 <div className="composer-toolbar">
                   <span className="model-label">
-                    <span className="model-symbol">✦</span> DeepSeek{" "}
+                    <span className="model-symbol" /> DeepSeek{" "}
                     <span className="model-sub">Flash</span>
                   </span>
                   <button
@@ -589,7 +574,7 @@ export default function StudyCraftApp() {
                     {busy ? (
                       <LoaderCircle size={15} className="spin" />
                     ) : (
-                      <Sparkles size={15} />
+                      <ArrowUp size={18} />
                     )}
                     <span>
                       {busy ? "生成中" : active ? "修改应用" : "开始创造"}
@@ -598,9 +583,39 @@ export default function StudyCraftApp() {
                 </div>
               </form>
               <div className="composer-hint">
-                <span>你的想法驱动，AI 帮你实现</span>
+                <span>AI 生成的应用可能需要继续调整</span>
                 <span>⌘ / Ctrl + Enter</span>
               </div>
+              {isHome && (
+                <div className="starter-section">
+                  <div className="suggestion-label">试试这些想法</div>
+                  <div className="suggestions">
+                    {examples.map((example) => (
+                      <button
+                        key={example.title}
+                        onClick={() => {
+                          setPrompt(example.prompt);
+                          textarea.current?.focus();
+                        }}
+                      >
+                        <example.icon size={18} />
+                        <span>
+                          <strong>{example.title}</strong>
+                          <small>{example.detail}</small>
+                        </span>
+                        <ChevronRight size={15} />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="home-note">
+                    <span>一句话生成</span>
+                    <i />
+                    <span>随时修改</span>
+                    <i />
+                    <span>自动保存</span>
+                  </div>
+                </div>
+              )}
             </div>
           </section>
 
@@ -686,77 +701,18 @@ export default function StudyCraftApp() {
                   </div>
                 ) : (
                   <div className="preview-empty">
-                    <div className="preview-illustration" aria-hidden="true">
-                      <span className="floating-tile tile-one">
-                        <Layers3 size={24} />
-                      </span>
-                      <span className="floating-tile tile-two">
-                        <CheckSquare2 size={26} />
-                      </span>
-                      <span className="floating-tile tile-three">
-                        <Timer size={21} />
-                      </span>
-                      <div className="illustration-browser">
-                        <div className="illustration-bar">
-                          <i />
-                          <i />
-                          <i />
-                          <span />
-                        </div>
-                        <div className="illustration-page">
-                          <div className="illustration-icon">
-                            <Sparkles size={25} />
-                          </div>
-                          <div className="skeleton-title" />
-                          <div className="skeleton-subtitle" />
-                          <div className="skeleton-row">
-                            <span>
-                              <Check size={11} />
-                            </span>
-                            <i />
-                          </div>
-                          <div className="skeleton-row">
-                            <span />
-                            <i />
-                          </div>
-                          <div className="skeleton-row short">
-                            <span />
-                            <i />
-                          </div>
-                        </div>
-                        <span className="illustration-cursor">
-                          <Sparkles size={14} /> 你的创意
-                        </span>
-                      </div>
+                    <div className="preview-empty-mark">
+                      <Monitor size={32} />
                     </div>
-                    <h2>
-                      {busy
-                        ? "你的想法，正在成形"
-                        : "下一件好用的工具，由你定义"}
-                    </h2>
+                    <h2>{busy ? "正在生成应用" : "应用预览"}</h2>
                     <p>
                       {busy
-                        ? "生成完成后，你可以在这里直接使用它。"
-                        : "在左侧描述你的想法，应用会在这里诞生。"}
-                      <br />
-                      {busy
-                        ? "先喝口水，我们很快就好。"
-                        : "可以点击、可以保存，也可以随时再改一版。"}
+                        ? "生成完成后，应用会在这里打开。"
+                        : "发送需求后，在这里直接使用生成的应用。"}
                     </p>
-                    <div className="preview-capabilities">
-                      <span>
-                        <Monitor size={14} />
-                        真实交互
-                      </span>
-                      <span>
-                        <CheckCheck size={14} />
-                        自动保存
-                      </span>
-                      <span>
-                        <History size={14} />
-                        版本恢复
-                      </span>
-                    </div>
+                    <span className="preview-empty-note">
+                      预览 · 代码 · 版本历史
+                    </span>
                   </div>
                 ))}
               {tab === "code" &&
@@ -793,7 +749,7 @@ export default function StudyCraftApp() {
                 ) : (
                   <div className="tab-empty">
                     <Code2 size={30} />
-                    <h3>每一个工具，都有真实代码</h3>
+                    <h3>应用代码</h3>
                     <p>生成后可以在这里查看完整的 HTML、CSS 和 JavaScript。</p>
                   </div>
                 ))}
@@ -801,7 +757,7 @@ export default function StudyCraftApp() {
                 <div className="history-view">
                   <div className="history-heading">
                     <History size={23} />
-                    <h2>每一次尝试，都值得留下</h2>
+                    <h2>版本历史</h2>
                     <p>恢复页面的旧版本，已经填写的学习数据保持不变。</p>
                   </div>
                   {snapshot?.revisions.length ? (
@@ -867,7 +823,7 @@ export default function StudyCraftApp() {
                       ? "应用已保存 · 可直接操作"
                       : "等待你的第一个想法"}
               </span>
-              <span>Made for your way of learning</span>
+              <span>StudyCraft</span>
             </footer>
           </section>
         </div>

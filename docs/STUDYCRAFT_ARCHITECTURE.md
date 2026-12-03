@@ -81,3 +81,7 @@ iframe 的 `sandbox="allow-scripts allow-forms"` 不包含 `allow-same-origin`�
 | Python CLI、React/TypeScript、Vite | SQLite 模型、工作台、存储桥、代码/版本视图 |
 
 代码集中在 `nanobot/builder/` 与 `webui/src/studycraft/`，避免改动 AgentRunner 核心。前端使用独立构建模式，避免与原工作台的手动分包形成循环依赖。
+
+## 界面复用
+
+StudyCraft 直接引入 gcbot 的 `globals.css`，复用 HSL 颜色变量、侧栏背景、工作台背景和输入框样式。新建项目采用居中的需求输入布局；项目打开后展示对话与应用预览，手机使用标签切换。工作台保留 StudyCraft 自身标识。

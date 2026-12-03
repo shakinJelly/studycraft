@@ -8,7 +8,7 @@
 
 ## 体验
 
-在线部署：准备中，完成上线验收后填写。源码：[shakinJelly/studycraft](https://github.com/shakinJelly/studycraft)。
+当前优先本地体验：<http://127.0.0.1:8765>。Railway 部署准备中。源码：[shakinJelly/studycraft](https://github.com/shakinJelly/studycraft)。
 
 1. 点击「学习任务清单」，再点击「开始创造」。
 2. 在右侧添加两项任务，完成其中一项，并切换筛选。
@@ -19,6 +19,14 @@
 无需注册。项目属于当前浏览器的匿名身份，刷新页面和服务重启后仍可继续。清除 Cookie、关闭无痕窗口、换浏览器或超过 30 天未访问，会失去原身份的访问凭据；当前没有账号找回功能。
 
 ## 本地运行
+
+这台已准备好的 Mac：双击项目目录中的 **StudyCraft.command**，启动后会自动打开浏览器。保留弹出的终端窗口；按 Control+C 停止服务。再次双击会打开正在运行的服务，不会重复启动。也可以在终端运行：
+
+```bash
+./StudyCraft.command
+```
+
+首次在另一台电脑安装时，再按下面的步骤准备依赖。
 
 需要 Python 3.12、[uv](https://docs.astral.sh/uv/)、Bun 1.3.12，以及 DeepSeek API Key。Apple Silicon 使用原生 arm64 工具即可，无需 Docker。
 
@@ -39,6 +47,8 @@ uv run python -m nanobot gateway --builder
 
 本地数据保存在 `.studycraft/`：SQLite 保存项目、对话、版本、生成任务和应用数据；`devices.json` 保存匿名身份的凭据摘要。这些文件和 `.env` 均不进入 Git。
 
+始终使用同一个浏览器和 `127.0.0.1` 地址访问；`localhost` 是另一个 Cookie 身份。关闭页面不会删除已保存的数据。需要备份时，先停止服务，再复制整个 `.studycraft/` 目录。应用在本机运行，点击生成时仍会调用 DeepSeek 并消耗模型额度。
+
 ## 实现边界
 
 | 已实现 | 当前不包含 |
@@ -52,7 +62,7 @@ uv run python -m nanobot gateway --builder
 
 ## 部署与验证
 
-[Render 部署说明](docs/STUDYCRAFT_DEPLOY.md) · [工程设计与协议](docs/STUDYCRAFT_ARCHITECTURE.md) · [笔试说明](docs/SUBMISSION.md) · [验收记录](docs/VERIFICATION.md)
+[Railway / Render 部署说明](docs/STUDYCRAFT_DEPLOY.md) · [工程设计与协议](docs/STUDYCRAFT_ARCHITECTURE.md) · [笔试说明](docs/SUBMISSION.md) · [验收记录](docs/VERIFICATION.md)
 
 ```bash
 uv run ruff check nanobot/ tests/builder

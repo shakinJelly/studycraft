@@ -74,3 +74,24 @@ jobs:
           done
           docker logs studycraft
           exit 1
+
+      - name: Verify Railway volume permissions and restart
+        run: |
+          mkdir -p "$RUNNER_TEMP/studycraft-volume"
+          chmod 700 "$RUNNER_TEMP/studycraft-volume"
+          docker run -d --name studycraft-volume --user 0 -p 8766:8765 -e PORT=8765 \
+            -v "$RUNNER_TEMP/studycraft-volume:/var/data/studycraft" studycraft:ci
+          for i in $(seq 1 30); do
+            if curl --fail http://localhost:8766/health; then break; fi
+            sleep 2
+          done
+          curl --fail http://localhost:8766/health
+          docker exec studycraft-volume sh -c 'test "$(stat -c %u /var/data/studycraft/studycraft.sqlite3)" = 1000'
+          docker exec studycraft-volume sh -c 'grep -q "Uid:.*1000.*1000.*1000.*1000" /proc/1/status'
+          docker restart studycraft-volume
+          for i in $(seq 1 30); do
+            if curl --fail http://localhost:8766/health; then exit 0; fi
+            sleep 2
+          done
+          docker logs studycraft-volume
+          exit 1
